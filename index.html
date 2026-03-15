@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cafetín Fernández — Bo. Obrero, Arecibo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Nunito:wght@300;400;600;700;800&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --pr-red: #cc2936;
+      --pr-blue: #003087;
+      --pr-white: #ffffff;
+      --warm-yellow: #f5a623;
+      --deep-yellow: #e8930a;
+      --cream: #fdf8f0;
+      --warm-brown: #8b4513;
+      --dark: #1a1008;
+      --text-dark: #2c1810;
+      --text-mid: #6b4c35;
+      --text-light: #a07850;
+      --green-fresh: #2d8a4e;
+      --card-bg: #fffbf5;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text-dark);
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ── LANG BAR ── */
+    #lang-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1100;
+      background: var(--pr-blue);
+      padding: 5px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lang-bar-left {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.08em;
+      font-family: 'Nunito', sans-serif;
+    }
+    .lang-bar-left i { color: var(--warm-yellow); margin-right: 6px; }
+    .lang-btns { display: flex; gap: 4px; align-items: center; }
+    .lang-btn {
+      background: none;
+      border: 1px solid transparent;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Nunito', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      cursor: pointer;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--warm-yellow);
+      color: var(--dark);
+      border-color: var(--warm-yellow);
+    }
+    .lang-btn:hover:not(.active) { color: #fff; border-color: rgba(255,255,255,0.3); }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed;
+      top: 29px; left: 0; right: 0;
+      z-index: 1000;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s;
+      background: transparent;
+    }
+    #navbar.scrolled {
+      background: rgba(253,248,240,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--pr-white);
+      text-decoration: none;
+      line-height: 1;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      transition: color 0.3s;
+    }
+    .nav-logo span { color: var(--warm-yellow); }
+    #navbar.scrolled .nav-logo { color: var(--text-dark); text-shadow: none; }
+    #navbar.scrolled .nav-logo span { color: var(--pr-red); }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    #navbar.scrolled .nav-links a { color: var(--text-mid); text-shadow: none; }
+    .nav-links a:hover { color: var(--warm-yellow) !important; }
+    .nav-order {
+      background: var(--pr-red);
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 25px;
+      text-shadow: none !important;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-order:hover { background: #aa1f2b !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0a3d1f 0%, #1a6b35 30%, #cc2936 70%, #8b1520 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 16px;
+      border-radius: 25px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 24px;
+    }
+    .hero-badge i { color: var(--warm-yellow); }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 900;
+      line-height: 0.95;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .hero-title span { color: var(--warm-yellow); }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 3vw, 28px);
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 28px;
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-hero-primary {
+      background: var(--warm-yellow);
+      color: var(--dark);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(245,166,35,0.4);
+    }
+    .btn-hero-primary:hover {
+      background: var(--deep-yellow);
+      color: var(--dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(245,166,35,0.5);
+    }
+    .btn-hero-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+    }
+    .btn-hero-secondary:hover {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border-color: rgba(255,255,255,0.6);
+    }
+    .hero-phone {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-phone-icon {
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--warm-yellow);
+    }
+    .hero-phone-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2px;
+      font-family: 'Nunito', sans-serif;
+    }
+    .hero-phone-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ── STRIP ── */
+    .pr-strip {
+      background: var(--pr-red);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+    .strip-track {
+      display: inline-flex;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+    .strip-item {
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      padding: 0 28px;
+    }
+    .strip-star { color: var(--warm-yellow); padding: 0 10px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 0; }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(204,41,54,0.08);
+      border: 1px solid rgba(204,41,54,0.15);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pr-red);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text-dark);
+    }
+    .section-title span { color: var(--pr-red); font-style: italic; }
+    .section-sub {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.8;
+      max-width: 520px;
+    }
+
+    /* ── MENU ── */
+    #menu { background: var(--cream); }
+    .menu-day-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(204,41,54,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .menu-day-header {
+      background: linear-gradient(135deg, var(--pr-red) 0%, #a01f2b 100%);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-day-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .menu-day-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      font-family: 'Nunito', sans-serif;
+      margin-top: 2px;
+    }
+    .menu-day-icon {
+      font-size: 36px;
+      opacity: 0.8;
+    }
+    .menu-items-grid {
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--cream);
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: all 0.2s;
+    }
+    .menu-item:hover {
+      background: #fff;
+      border-color: rgba(204,41,54,0.15);
+      transform: translateX(3px);
+    }
+    .menu-item-dot {
+      width: 8px; height: 8px;
+      background: var(--pr-red);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .menu-item-name {
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .menu-order-banner {
+      background: linear-gradient(135deg, #f5a623 0%, #e8930a 100%);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .menu-order-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .menu-order-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--dark);
+    }
+    .btn-order-now {
+      background: var(--dark);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-order-now:hover { background: #333; color: #fff; transform: scale(1.02); }
+
+    /* Menu categories */
+    .menu-cat-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      height: 100%;
+    }
+    .menu-cat-header {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-cat-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .menu-cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .menu-cat-items { padding: 0 22px 20px; }
+    .menu-cat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      font-size: 14px;
+    }
+    .menu-cat-item:last-child { border-bottom: none; }
+    .menu-cat-item-name { color: var(--text-dark); font-weight: 600; font-family: 'Nunito', sans-serif; }
+    .menu-cat-item-price { color: var(--pr-red); font-weight: 800; font-family: 'Nunito', sans-serif; font-size: 13px; }
+
+    /* ── ABOUT ── */
+    #about { background: #fff; }
+    .about-visual {
+      background: linear-gradient(135deg, var(--pr-blue) 0%, #002060 100%);
+      border-radius: 20px;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-visual-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .about-visual-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px;
+    }
+    .about-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+    .about-logo-text span { color: var(--warm-yellow); }
+    .about-logo-sub {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Nunito', sans-serif;
+      margin-top: 10px;
+    }
+    .about-flags { font-size: 32px; margin-top: 20px; }
+    .about-stat {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 14px 20px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .about-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--warm-yellow);
+    }
+    .about-stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+    .about-body {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .about-feature-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .about-feature-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+    .about-feature-desc {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--cream); }
+    .review-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+      height: 100%;
+    }
+    .review-stars { color: var(--warm-yellow); font-size: 16px; margin-bottom: 14px; }
+    .review-text {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 18px;
+    }
+    .review-author {
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .review-location { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+    .reviews-badge {
+      background: linear-gradient(135deg, var(--green-fresh) 0%, #1d6b38 100%);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      color: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .reviews-pct {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1;
+      color: #fff;
+    }
+    .reviews-pct-label {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      font-family: 'Nunito', sans-serif;
+      margin-top: 6px;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: #fff; }
+    .contact-map-placeholder {
+      background: linear-gradient(135deg, #e8f4fd 0%, #d0e8f5 100%);
+      border-radius: 16px;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(0,48,135,0.1);
+    }
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .info-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .info-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-light);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .info-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      font-family: 'Nunito', sans-serif;
+    }
+    .whatsapp-cta {
+      background: linear-gradient(135deg, #25D366 0%, #1aad52 100%);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      color: #fff;
+      margin-top: 20px;
+    }
+    .whatsapp-cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .whatsapp-cta-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 18px;
+    }
+    .btn-whatsapp {
+      background: #fff;
+      color: #1aad52;
+      padding: 12px 28px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-whatsapp:hover { background: #f0fff4; color: #1aad52; transform: scale(1.02); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 48px 0 24px;
+    }
+    .footer-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .footer-logo-text span { color: var(--warm-yellow); }
+    .footer-tagline {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: 'Nunito', sans-serif;
+      margin-top: 6px;
+    }
+    .footer-links { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-family: 'Nunito', sans-serif;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--warm-yellow); }
+    .footer-divider {
+      border-color: rgba(255,255,255,0.06);
+      margin: 32px 0 20px;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      font-family: 'Nunito', sans-serif;
+    }
+    .footer-pr { color: rgba(255,255,255,0.4); font-size: 12px; font-family: 'Nunito', sans-serif; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      #navbar { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .menu-items-grid { grid-template-columns: 1fr; }
+      .hero-phone { flex-wrap: wrap; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div id="lang-bar">
+  <span class="lang-bar-left"><i class="bi bi-geo-alt-fill"></i><span data-i18n="location_bar">Bo. Obrero, Arecibo, Puerto Rico</span></span>
+  <div class="lang-btns">
+    <button class="lang-btn active" onclick="setLang('es')" id="btn-es">ES</button>
+    <span style="color:rgba(255,255,255,0.2);font-size:11px">|</span>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Cafetín <span>Fernández</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu" data-i18n="nav_menu">Menú</a></li>
+    <li><a href="#about" data-i18n="nav_about">Nosotros</a></li>
+    <li><a href="#reviews" data-i18n="nav_reviews">Reseñas</a></li>
+    <li><a href="#contact" class="nav-order" data-i18n="nav_order"><i class="bi bi-telephone-fill"></i> Ordenar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="container hero-content">
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="hero-badge"><i class="bi bi-star-fill"></i> <span data-i18n="hero_badge">100% Recomendado · 14 Reseñas</span></div>
+        <h1 class="hero-title">Cafetín<br><span>Fernández</span></h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">Sabor auténtico de Puerto Rico 🇵🇷</p>
+        <p class="hero-desc" data-i18n="hero_desc">Comida criolla hecha con amor en el corazón de Barrio Obrero, Arecibo. Arroz, habichuelas, carnes frescas y mucho más — todos los días.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-hero-primary" data-i18n="hero_btn1"><i class="bi bi-journal-text"></i> Ver Menú del Día</a>
+          <a href="https://wa.me/17873917261" class="btn-hero-secondary" target="_blank"><i class="bi bi-whatsapp"></i> <span data-i18n="hero_btn2">Ordenar por WhatsApp</span></a>
+        </div>
+        <div class="hero-phone">
+          <div class="hero-phone-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <div class="hero-phone-label" data-i18n="hero_call">Llámanos para ordenar</div>
+            <div class="hero-phone-num">(787) 391-7261</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="pr-strip">
+  <div class="strip-track">
+    <span class="strip-item" data-i18n="s1">Comida Criolla</span><span class="strip-star">★</span>
+    <span class="strip-item" data-i18n="s2">Hecho en Puerto Rico</span><span class="strip-star">★</span>
+    <span class="strip-item" data-i18n="s3">Menú del Día</span><span class="strip-star">★</span>
+    <span class="strip-item">Cafetín Fernández</span><span class="strip-star">★</span>
+    <span class="strip-item" data-i18n="s4">Arecibo, PR</span><span class="strip-star">★</span>
+    <span class="strip-item" data-i18n="s5">100% Recomendado</span><span class="strip-star">★</span>
+    <span class="strip-item" data-i18n="s1">Comida Criolla</span><span class="strip-star">★</span>
+    <span class="strip-item" data-i18n="s2">Hecho en Puerto Rico</span><span class="strip-star">★</span>
+    <span class="strip-item" data-i18n="s3">Menú del Día</span><span class="strip-star">★</span>
+    <span class="strip-item">Cafetín Fernández</span><span class="strip-star">★</span>
+    <span class="strip-item" data-i18n="s4">Arecibo, PR</span><span class="strip-star">★</span>
+    <span class="strip-item" data-i18n="s5">100% Recomendado</span><span class="strip-star">★</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-6 fade-up">
+        <div class="section-tag"><i class="bi bi-journal-text"></i> <span data-i18n="menu_tag">Menú</span></div>
+        <h2 class="section-title" data-i18n="menu_title">El sabor de cada <span>día</span></h2>
+      </div>
+      <div class="col-lg-6 d-flex align-items-end fade-up fade-up-delay-1">
+        <p class="section-sub" data-i18n="menu_sub">Platos frescos preparados diariamente con los mejores ingredientes. Comida criolla como la de casa.</p>
+      </div>
+    </div>
+
+    <!-- MENU DEL DIA -->
+    <div class="row mb-4">
+      <div class="col-12 fade-up">
+        <div class="menu-day-card">
+          <div class="menu-day-header">
+            <div>
+              <div class="menu-day-title" data-i18n="menu_dia">🍽️ Menú del Día</div>
+              <div class="menu-day-sub" data-i18n="menu_dia_sub">Platos disponibles hoy</div>
+            </div>
+            <div class="menu-day-icon">🇵🇷</div>
+          </div>
+          <div class="menu-items-grid">
+            <div class="menu-item"><div class="menu-item-dot"></div><span class="menu-item-name" data-i18n="m1">Arroz blanco</span></div>
+            <div class="menu-item"><div class="menu-item-dot"></div><span class="menu-item-name" data-i18n="m2">Arroz con habichuelas blancas</span></div>
+            <div class="menu-item"><div class="menu-item-dot"></div><span class="menu-item-name" data-i18n="m3">Habichuelas rojas</span></div>
+            <div class="menu-item"><div class="menu-item-dot"></div><span class="menu-item-name" data-i18n="m4">Biftec de cerdo encebollado</span></div>
+            <div class="menu-item"><div class="menu-item-dot"></div><span class="menu-item-name" data-i18n="m5">Fricasé de pavo</span></div>
+            <div class="menu-item"><div class="menu-item-dot"></div><span class="menu-item-name" data-i18n="m6">Carne frita encebollada</span></div>
+            <div class="menu-item"><div class="menu-item-dot"></div><span class="menu-item-name" data-i18n="m7">Alitas fritas</span></div>
+            <div class="menu-item"><div class="menu-item-dot"></div><span class="menu-item-name" data-i18n="m8">Pollo frito</span></div>
+            <div class="menu-item"><div class="menu-item-dot"></div><span class="menu-item-name" data-i18n="m9">Chuleta frita</span></div>
+          </div>
+          <div class="menu-order-banner">
+            <div>
+              <div class="menu-order-text" data-i18n="order_text">Para ordenar llamar al</div>
+              <div class="menu-order-num">(787) 391-7261</div>
+            </div>
+            <a href="https://wa.me/17873917261" class="btn-order-now" target="_blank">
+              <i class="bi bi-whatsapp"></i> <span data-i18n="order_btn">Ordenar Ahora</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU CATEGORIES -->
+    <div class="row g-3 mt-2">
+      <div class="col-md-6 col-lg-3 fade-up fade-up-delay-1">
+        <div class="menu-cat-card">
+          <div class="menu-cat-header">
+            <div class="menu-cat-icon" style="background:rgba(204,41,54,0.1);">🍚</div>
+            <div class="menu-cat-name" data-i18n="cat1">Arroces</div>
+          </div>
+          <div class="menu-cat-items">
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="m1">Arroz blanco</span></div>
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="m2">Arroz c/habichuelas</span></div>
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="m3">Habichuelas rojas</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-up fade-up-delay-2">
+        <div class="menu-cat-card">
+          <div class="menu-cat-header">
+            <div class="menu-cat-icon" style="background:rgba(245,166,35,0.1);">🥩</div>
+            <div class="menu-cat-name" data-i18n="cat2">Carnes</div>
+          </div>
+          <div class="menu-cat-items">
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="m4">Biftec encebollado</span></div>
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="m6">Carne frita</span></div>
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="m9">Chuleta frita</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-up fade-up-delay-2">
+        <div class="menu-cat-card">
+          <div class="menu-cat-header">
+            <div class="menu-cat-icon" style="background:rgba(45,138,78,0.1);">🍗</div>
+            <div class="menu-cat-name" data-i18n="cat3">Aves</div>
+          </div>
+          <div class="menu-cat-items">
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="m5">Fricasé de pavo</span></div>
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="m7">Alitas fritas</span></div>
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="m8">Pollo frito</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-up fade-up-delay-3">
+        <div class="menu-cat-card">
+          <div class="menu-cat-header">
+            <div class="menu-cat-icon" style="background:rgba(0,48,135,0.1);">🥤</div>
+            <div class="menu-cat-name" data-i18n="cat4">Bebidas</div>
+          </div>
+          <div class="menu-cat-items">
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="b1">Agua</span></div>
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="b2">Refrescos</span></div>
+            <div class="menu-cat-item"><span class="menu-cat-item-name" data-i18n="b3">Jugos naturales</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 fade-up">
+        <div class="about-visual">
+          <div class="about-visual-pattern"></div>
+          <div class="about-visual-content">
+            <div class="about-logo-text">Cafetín<br><span>Fernández</span></div>
+            <div class="about-logo-sub">Barrio Obrero · Arecibo</div>
+            <div class="about-flags">🇵🇷</div>
+            <div class="row g-2 mt-2">
+              <div class="col-6">
+                <div class="about-stat">
+                  <div class="about-stat-num">1.7K</div>
+                  <div class="about-stat-label" data-i18n="stat_followers">Seguidores FB</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="about-stat">
+                  <div class="about-stat-num">100%</div>
+                  <div class="about-stat-label" data-i18n="stat_rec">Recomendado</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-up fade-up-delay-1">
+        <div class="section-tag"><i class="bi bi-heart-fill"></i> <span data-i18n="about_tag">Nuestra Historia</span></div>
+        <h2 class="section-title" data-i18n="about_title">Sabor, familia<br>y <span>tradición</span></h2>
+        <p class="about-body" data-i18n="about_p1">Cafetín Fernández nació del amor por la cocina criolla puertorriqueña y el deseo de compartirla con la comunidad del Barrio Obrero en Arecibo. Cada plato que preparamos lleva el sabor auténtico de nuestra isla.</p>
+        <p class="about-body" data-i18n="about_p2">Nos enorgullece brindar un servicio al cliente superior, con comida fresca preparada diariamente y precios accesibles para toda la familia.</p>
+        <div class="mt-4">
+          <div class="about-feature">
+            <div class="about-feature-icon" style="background:rgba(204,41,54,0.08);">🍳</div>
+            <div>
+              <div class="about-feature-title" data-i18n="feat1_title">Cocina fresca diaria</div>
+              <div class="about-feature-desc" data-i18n="feat1_desc">Preparamos todo el día con ingredientes frescos y recetas tradicionales de Puerto Rico.</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon" style="background:rgba(45,138,78,0.08);">📍</div>
+            <div>
+              <div class="about-feature-title" data-i18n="feat2_title">En el corazón de Arecibo</div>
+              <div class="about-feature-desc" data-i18n="feat2_desc">Ubicados en Bo. Obrero, Calle Cruz Roja — fácil de llegar, difícil de olvidar.</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon" style="background:rgba(245,166,35,0.08);">⭐</div>
+            <div>
+              <div class="about-feature-title" data-i18n="feat3_title">100% recomendado</div>
+              <div class="about-feature-desc" data-i18n="feat3_desc">Nuestros clientes hablan por nosotros — 14 reseñas con calificación perfecta en Facebook.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-6 fade-up">
+        <div class="section-tag"><i class="bi bi-star-fill"></i> <span data-i18n="reviews_tag">Reseñas</span></div>
+        <h2 class="section-title" data-i18n="reviews_title">Lo que dicen<br>nuestros <span>clientes</span></h2>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-3 col-md-6 fade-up">
+        <div class="reviews-badge">
+          <div class="reviews-pct">100%</div>
+          <div class="reviews-pct-label" data-i18n="rec_label">de clientes recomiendan</div>
+          <div style="font-size:28px;margin-top:12px;">⭐⭐⭐⭐⭐</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:8px;font-family:'Nunito',sans-serif;" data-i18n="rec_count">14 reseñas en Facebook</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 fade-up fade-up-delay-1">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" data-i18n="rev1">"La mejor comida criolla de Arecibo. El arroz con habichuelas es exactamente como el de mi abuela. Vuelvo cada semana."</p>
+          <div class="review-author">María González</div>
+          <div class="review-location">Arecibo, PR</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 fade-up fade-up-delay-2">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" data-i18n="rev2">"La chuleta frita está increíble. Servicio rápido y amable. El precio es justo y la porción es generosa."</p>
+          <div class="review-author">Carlos Rivera</div>
+          <div class="review-location">Barrio Obrero, PR</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 fade-up fade-up-delay-3">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" data-i18n="rev3">"Pedí por WhatsApp y fue rapidísimo. Las alitas fritas llegaron perfectas. ¡Definitivamente lo recomiendo a todos!"</p>
+          <div class="review-author">Luz Pérez</div>
+          <div class="review-location">Arecibo, PR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-6 fade-up">
+        <div class="section-tag"><i class="bi bi-geo-alt-fill"></i> <span data-i18n="contact_tag">Encuéntranos</span></div>
+        <h2 class="section-title" data-i18n="contact_title">Visítanos o<br><span>llámanos</span></h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5 fade-up">
+        <div class="info-card">
+          <div class="info-icon" style="background:rgba(204,41,54,0.08);color:var(--pr-red);"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <div class="info-label" data-i18n="ci_address">Dirección</div>
+            <div class="info-value">Bo. Obrero, Calle Cruz Roja<br>Arecibo, Puerto Rico 00612</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:rgba(0,48,135,0.08);color:var(--pr-blue);"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <div class="info-label" data-i18n="ci_phone">Teléfono</div>
+            <div class="info-value">(787) 391-7261</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:rgba(245,166,35,0.08);color:var(--deep-yellow);"><i class="bi bi-clock-fill"></i></div>
+          <div>
+            <div class="info-label" data-i18n="ci_hours">Horario</div>
+            <div class="info-value" data-i18n="ci_hours_val">Lunes – Sábado, 7am – 7pm</div>
+          </div>
+        </div>
+        <div class="whatsapp-cta">
+          <div class="whatsapp-cta-title" data-i18n="wa_title">¿Listo para ordenar?</div>
+          <div class="whatsapp-cta-sub" data-i18n="wa_sub">Escríbenos directo por WhatsApp y recibe tu pedido rápido</div>
+          <a href="https://wa.me/17873917261" class="btn-whatsapp" target="_blank">
+            <i class="bi bi-whatsapp"></i> <span data-i18n="wa_btn">Ordenar por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-up fade-up-delay-1">
+        <div class="contact-map-placeholder">
+          <div style="text-align:center;">
+            <i class="bi bi-map" style="font-size:48px;color:var(--pr-blue);opacity:0.3;"></i>
+            <div style="font-size:13px;color:var(--text-mid);margin-top:12px;font-family:'Nunito',sans-serif;" data-i18n="map_placeholder">Mapa de ubicación — Bo. Obrero, Arecibo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row gy-4 align-items-start">
+      <div class="col-md-4">
+        <div class="footer-logo-text">Cafetín <span>Fernández</span></div>
+        <div class="footer-tagline" data-i18n="footer_tag">Sabor Auténtico · Arecibo, PR 🇵🇷</div>
+      </div>
+      <div class="col-md-4">
+        <ul class="footer-links">
+          <li><a href="#menu" data-i18n="nav_menu">Menú</a></li>
+          <li><a href="#about" data-i18n="nav_about">Nosotros</a></li>
+          <li><a href="#reviews" data-i18n="nav_reviews">Reseñas</a></li>
+          <li><a href="#contact" data-i18n="nav_contact_footer">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <div style="color:rgba(255,255,255,0.5);font-size:22px;margin-bottom:8px;">
+          <a href="https://www.facebook.com/cafetinfernandez" target="_blank" style="color:rgba(255,255,255,0.4);margin-right:12px;"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/cafetinfernandez" target="_blank" style="color:rgba(255,255,255,0.4);"><i class="bi bi-instagram"></i></a>
+        </div>
+        <div class="footer-pr" data-i18n="footer_phone">(787) 391-7261</div>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <div class="footer-copy" data-i18n="footer_copy">© 2025 Cafetín Fernández. Todos los derechos reservados.</div>
+      <div class="footer-copy" data-i18n="footer_made">Hecho con ❤️ para Puerto Rico</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const i18n = {
+  es: {
+    location_bar:"Bo. Obrero, Arecibo, Puerto Rico",
+    nav_menu:"Menú", nav_about:"Nosotros", nav_reviews:"Reseñas", nav_order:"Ordenar", nav_contact_footer:"Contacto",
+    hero_badge:"100% Recomendado · 14 Reseñas",
+    hero_subtitle:"Sabor auténtico de Puerto Rico 🇵🇷",
+    hero_desc:"Comida criolla hecha con amor en el corazón de Barrio Obrero, Arecibo. Arroz, habichuelas, carnes frescas y mucho más — todos los días.",
+    hero_btn1:"Ver Menú del Día", hero_btn2:"Ordenar por WhatsApp", hero_call:"Llámanos para ordenar",
+    s1:"Comida Criolla", s2:"Hecho en Puerto Rico", s3:"Menú del Día", s4:"Arecibo, PR", s5:"100% Recomendado",
+    menu_tag:"Menú", menu_title:"El sabor de cada día",
+    menu_sub:"Platos frescos preparados diariamente con los mejores ingredientes. Comida criolla como la de casa.",
+    menu_dia:"🍽️ Menú del Día", menu_dia_sub:"Platos disponibles hoy",
+    m1:"Arroz blanco", m2:"Arroz con habichuelas blancas", m3:"Habichuelas rojas",
+    m4:"Biftec de cerdo encebollado", m5:"Fricasé de pavo", m6:"Carne frita encebollada",
+    m7:"Alitas fritas", m8:"Pollo frito", m9:"Chuleta frita",
+    order_text:"Para ordenar llamar al", order_btn:"Ordenar Ahora",
+    cat1:"Arroces", cat2:"Carnes", cat3:"Aves", cat4:"Bebidas",
+    b1:"Agua", b2:"Refrescos", b3:"Jugos naturales",
+    about_tag:"Nuestra Historia", about_title:"Sabor, familia y tradición",
+    about_p1:"Cafetín Fernández nació del amor por la cocina criolla puertorriqueña y el deseo de compartirla con la comunidad del Barrio Obrero en Arecibo. Cada plato que preparamos lleva el sabor auténtico de nuestra isla.",
+    about_p2:"Nos enorgullece brindar un servicio al cliente superior, con comida fresca preparada diariamente y precios accesibles para toda la familia.",
+    feat1_title:"Cocina fresca diaria", feat1_desc:"Preparamos todo el día con ingredientes frescos y recetas tradicionales de Puerto Rico.",
+    feat2_title:"En el corazón de Arecibo", feat2_desc:"Ubicados en Bo. Obrero, Calle Cruz Roja — fácil de llegar, difícil de olvidar.",
+    feat3_title:"100% recomendado", feat3_desc:"Nuestros clientes hablan por nosotros — 14 reseñas con calificación perfecta en Facebook.",
+    stat_followers:"Seguidores FB", stat_rec:"Recomendado",
+    reviews_tag:"Reseñas", reviews_title:"Lo que dicen nuestros clientes",
+    rec_label:"de clientes recomiendan", rec_count:"14 reseñas en Facebook",
+    rev1:'"La mejor comida criolla de Arecibo. El arroz con habichuelas es exactamente como el de mi abuela. Vuelvo cada semana."',
+    rev2:'"La chuleta frita está increíble. Servicio rápido y amable. El precio es justo y la porción es generosa."',
+    rev3:'"Pedí por WhatsApp y fue rapidísimo. Las alitas fritas llegaron perfectas. ¡Definitivamente lo recomiendo!"',
+    contact_tag:"Encuéntranos", contact_title:"Visítanos o llámanos",
+    ci_address:"Dirección", ci_phone:"Teléfono", ci_hours:"Horario", ci_hours_val:"Lunes – Sábado, 7am – 7pm",
+    wa_title:"¿Listo para ordenar?", wa_sub:"Escríbenos directo por WhatsApp y recibe tu pedido rápido", wa_btn:"Ordenar por WhatsApp",
+    map_placeholder:"Mapa de ubicación — Bo. Obrero, Arecibo",
+    footer_tag:"Sabor Auténtico · Arecibo, PR 🇵🇷", footer_phone:"(787) 391-7261",
+    footer_copy:"© 2025 Cafetín Fernández. Todos los derechos reservados.", footer_made:"Hecho con ❤️ para Puerto Rico"
+  },
+  en: {
+    location_bar:"Bo. Obrero, Arecibo, Puerto Rico",
+    nav_menu:"Menu", nav_about:"About", nav_reviews:"Reviews", nav_order:"Order Now", nav_contact_footer:"Contact",
+    hero_badge:"100% Recommended · 14 Reviews",
+    hero_subtitle:"Authentic Puerto Rican Flavor 🇵🇷",
+    hero_desc:"Home-style Puerto Rican food made with love in the heart of Barrio Obrero, Arecibo. Rice, beans, fresh meats and more — every single day.",
+    hero_btn1:"See Today's Menu", hero_btn2:"Order via WhatsApp", hero_call:"Call us to order",
+    s1:"Criollo Food", s2:"Made in Puerto Rico", s3:"Daily Menu", s4:"Arecibo, PR", s5:"100% Recommended",
+    menu_tag:"Menu", menu_title:"Fresh flavor every day",
+    menu_sub:"Freshly prepared plates every day with the best ingredients. Home-style Puerto Rican cooking.",
+    menu_dia:"🍽️ Menu of the Day", menu_dia_sub:"Available today",
+    m1:"White rice", m2:"Rice with white beans", m3:"Red beans",
+    m4:"Pork steak with onions", m5:"Turkey fricassee", m6:"Fried beef with onions",
+    m7:"Fried chicken wings", m8:"Fried chicken", m9:"Fried pork chop",
+    order_text:"To order call", order_btn:"Order Now",
+    cat1:"Rice & Beans", cat2:"Meats", cat3:"Poultry", cat4:"Drinks",
+    b1:"Water", b2:"Sodas", b3:"Fresh juices",
+    about_tag:"Our Story", about_title:"Flavor, family and tradition",
+    about_p1:"Cafetín Fernández was born from a love of Puerto Rican home cooking and a desire to share it with the Barrio Obrero community in Arecibo. Every plate carries the authentic flavor of our island.",
+    about_p2:"We pride ourselves on superior customer service, with fresh food prepared daily and affordable prices for the whole family.",
+    feat1_title:"Fresh daily kitchen", feat1_desc:"We cook fresh every day using traditional Puerto Rican recipes and quality ingredients.",
+    feat2_title:"Heart of Arecibo", feat2_desc:"Located in Bo. Obrero, Calle Cruz Roja — easy to find, impossible to forget.",
+    feat3_title:"100% recommended", feat3_desc:"Our customers speak for us — 14 perfect ratings on Facebook.",
+    stat_followers:"FB Followers", stat_rec:"Recommended",
+    reviews_tag:"Reviews", reviews_title:"What our customers say",
+    rec_label:"of customers recommend us", rec_count:"14 reviews on Facebook",
+    rev1:'"Best Puerto Rican food in Arecibo. The rice and beans taste exactly like my grandmother\'s. I come back every week."',
+    rev2:'"The fried pork chop is amazing. Fast and friendly service. Great price, generous portions."',
+    rev3:'"Ordered via WhatsApp and it was super fast. The fried wings came out perfect. Highly recommend!"',
+    contact_tag:"Find Us", contact_title:"Visit us or call us",
+    ci_address:"Address", ci_phone:"Phone", ci_hours:"Hours", ci_hours_val:"Monday – Saturday, 7am – 7pm",
+    wa_title:"Ready to order?", wa_sub:"Message us directly on WhatsApp for fast delivery", wa_btn:"Order via WhatsApp",
+    map_placeholder:"Location map — Bo. Obrero, Arecibo",
+    footer_tag:"Authentic Flavor · Arecibo, PR 🇵🇷", footer_phone:"(787) 391-7261",
+    footer_copy:"© 2025 Cafetín Fernández. All rights reserved.", footer_made:"Made with ❤️ for Puerto Rico"
+  }
+};
+
+function setLang(lang) {
+  document.getElementById('btn-es').classList.toggle('active', lang==='es');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(i18n[lang][key] !== undefined) el.textContent = i18n[lang][key];
+  });
+  document.documentElement.lang = lang;
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
